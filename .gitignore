@@ -1,0 +1,47 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Urejevalniki
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# LaTeX: pomožne datoteke, ki nastanejo pri prevajanju
+# (končni .pdf dokumentacije ostane v repozitoriju)
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.nav
+*.snm
+*.vrb
+*.idx
+*.ilg
+*.ind
+*.xdv
+_minted*/
+
+# Node, okolje in izdelava
+node_modules/
+.env
+.env.*
+_site/
