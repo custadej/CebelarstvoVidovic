@@ -1,0 +1,228 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[slovene]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{url}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{posnetki/}}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  frame=single,
+  breaklines=true,
+  columns=fullflexible,
+  backgroundcolor=\color{gray!8}
+}
+
+\title{Spletna stran Čebelarstva Vidovič\\[0.3em]
+\large Dokumentacija}
+\author{
+  Jaka Štraser \and
+  Tadej Čuš
+}
+\date{december 2026}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\section{Opis spletne strani}
+Čebelarstvo Vidovič je družinsko čebelarstvo iz Apač pri Lovrencu na Dravskem polju, ki ga vodi Jože Vidovič. Zanj sva izdelala predstavitveno spletno stran. Na njej ni trgovine, košarice ali cen. Obiskovalec spozna čebelarja, prebere o šestih vrstah medu in drugih čebeljih pridelkih, si ogleda priznanja in vzrejo matic ter najde kontaktne podatke.
+
+Strani sledijo žičnim modelom in seznamu funkcionalnosti iz prejšnje naloge (žični modeli in datoteka \texttt{FUNKCIONALNOSTI.md} sta v mapi \texttt{dokumentacija}). Besedila in fotografije so s prave strani čebelarstva.
+
+Spletno mesto ima sedem strani:
+\begin{itemize}
+  \item \textbf{Domov} (\texttt{index.html}): predstavitev čebelarstva, nekaj številk, vseh šest vrst medu in povezave na ostale razdelke,
+  \item \textbf{Med} (\texttt{med.html}): šest vrst medu v karticah, pri vsaki pa daljši opis, ki se odpre z gumbom \emph{Več},
+  \item \textbf{Pridelki} (\texttt{pridelki.html}): matični mleček, cvetni prah, propolis, čebelji vosek in darilni paketi,
+  \item \textbf{O nas} (\texttt{o-nas.html}): čebelarjeva zgodba, časovnica od leta 1998 in kraji, kjer stojijo čebelnjaki,
+  \item \textbf{Priznanja} (\texttt{priznanja.html}): tri najpomembnejša priznanja in vsa priznanja po letih od 2017 do 2026,
+  \item \textbf{Matice čebel} (\texttt{matice.html}): vzreja matic kranjske čebele v štirih korakih, rezultati preizkusa in pogosta vprašanja,
+  \item \textbf{Kontakt} (\texttt{kontakt.html}): telefon, naslov, e-pošta, Facebook, zemljevid, pogosta vprašanja in kontaktni obrazec.
+\end{itemize}
+
+Stran je objavljena na GitHub Pages:\\
+\url{https://custadej.github.io/CebelarstvoVidovic/}\\
+Izvorna koda je v repozitoriju\\
+\url{https://github.com/custadej/CebelarstvoVidovic}
+
+\section{Tehnični del}
+
+\subsection{Struktura projekta}
+Tabela~\ref{tab:struktura} opisuje mape in datoteke v repozitoriju.
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|p{5.2cm}|p{9cm}|}
+    \hline
+    \textbf{Mapa ali datoteka} & \textbf{Namen} \\
+    \hline
+    \texttt{index.html} & domača stran, s katero se spletno mesto odpre \\
+    \texttt{med.html}, \texttt{pridelki.html}, \texttt{o-nas.html}, \texttt{priznanja.html}, \texttt{matice.html}, \texttt{kontakt.html} & podstrani, do katerih vodi glavni meni \\
+    \texttt{style.css} & skupno oblikovanje, ki ga uporabljajo vse strani (barve, pisave, glava, meni, kartice, noga, prilagoditev telefonu) \\
+    \texttt{img/} & logotip, ikona strani in fotografije v formatu WebP \\
+    \texttt{fonts/} & pisavi Fraunces in Source Sans z licencama \\
+    \texttt{dokumentacija/} & ta dokument (\texttt{dokumentacija.tex} in \texttt{.pdf}), posnetki zaslona v podmapi \texttt{posnetki/} ter gradivo prejšnje naloge: pregled rešitev, seznam funkcionalnosti in žični modeli \\
+    \texttt{.github/workflows/}\newline\texttt{pages.yml} & GitHub Action, ki stran objavi na GitHub Pages \\
+    \texttt{.github/workflows/}\newline\texttt{issue-odgovor.yml} & GitHub Action, ki na vsak nov issue samodejno odgovori s zahvalo \\
+    \texttt{.gitignore} & datoteke, ki ne sodijo v repozitorij: pomožne datoteke LaTeXa, sistemske datoteke (\texttt{.DS\_Store}, \texttt{Thumbs.db}) in nastavitve urejevalnikov \\
+    \texttt{README.md} & kratek opis projekta in povezava do objavljene strani \\
+    \hline
+  \end{tabular}
+  \caption{Mape in datoteke v repozitoriju.}
+  \label{tab:struktura}
+\end{table}
+
+\subsection{Opis strani in povezave med njimi}
+Vse strani imajo enako glavo in nogo. V glavi so logotip, glavni meni s povezavami Med, Pridelki, O nas, Priznanja, Kontakt in Matice čebel ter gumb s telefonsko številko. Klik na logotip vrne obiskovalca na domačo stran. Povezava na stran, ki je odprta, je v meniju temno obarvana (atribut \texttt{aria-current="page"}).
+
+V nogi so naslov, telefon, e-pošta, povezava na Facebook in povezave na domačo stran, Med in Kontakt. Podstrani imajo pod glavo drobtine (na primer \emph{Domov / Med}), s katerimi se obiskovalec vrne na domačo stran.
+
+Strani so povezane tudi znotraj vsebine:
+\begin{itemize}
+  \item gumb \emph{Poglejte med} na domači strani vodi na stran Med, gumbi \emph{Več} pri vrstah medu pa naravnost na kartico izbranega medu (na primer \texttt{med.html\#lipov}); zato ima vsaka kartica na strani Med svoj \texttt{id},
+  \item kartice \emph{Čebelji pridelki}, \emph{O nas}, \emph{Priznanja} in \emph{Matice čebel} na domači strani vodijo na istoimenske podstrani,
+  \item vse telefonske številke so povezave \texttt{tel:}, e-poštni naslov pa povezava \texttt{mailto:}.
+\end{itemize}
+
+\subsection{Uporabljene tehnologije in orodja}
+\begin{itemize}
+  \item HTML5 za vsebino in zgradbo strani,
+  \item CSS3 za oblikovanje, z lastnimi pisavami (\texttt{@font-face}), mrežami in medijskimi poizvedbami za telefon,
+  \item element \texttt{<details>} za gumbe \emph{Več} in pogosta vprašanja, ki se odpirajo brez JavaScripta,
+  \item Git in GitHub za skupno delo (vsak član na svoji veji, združevanje v \texttt{main} prek ukazne vrstice),
+  \item GitHub Actions in GitHub Pages za samodejno objavo,
+  \item Visual Studio Code z Git Bash terminalom za urejanje in ukaze Git,
+  \item Figma za žične modele,
+  \item \LaTeX{} za to dokumentacijo.
+\end{itemize}
+
+\subsection{Objava na GitHub Pages}
+Datoteka \texttt{.github/workflows/pages.yml} se zažene ob vsakem pushu na vejo \texttt{main}, ki spremeni datoteko HTML ali CSS ali mapo \texttt{img} oziroma \texttt{fonts}. Lahko jo zaženemo tudi ročno v zavihku Actions. Akcija prenese repozitorij, skopira datoteke HTML in CSS ter mapi \texttt{img} in \texttt{fonts} v mapo \texttt{\_site} in to mapo objavi na GitHub Pages. V nastavitvah repozitorija (\emph{Settings $\rightarrow$ Pages}) je kot vir izbrano \emph{GitHub Actions}. Ko sva podstrani združila v \texttt{main}, se je objava zagnala sama in podstrani so se pojavile na objavljeni strani.
+
+\subsection{Prenos projekta in odpiranje strani}
+Za ogled strani na svojem računalniku potrebujete Git in spletni brskalnik.
+\begin{enumerate}
+  \item Odprite Git Bash (Windows) ali Terminal (macOS, Linux).
+  \item Prenesite repozitorij in se premaknite v njegovo mapo:
+\begin{lstlisting}
+git clone https://github.com/custadej/CebelarstvoVidovic.git
+cd CebelarstvoVidovic
+\end{lstlisting}
+  \item Datoteko \texttt{index.html} odprite v brskalniku, na primer z dvoklikom v raziskovalcu. Strežnik ni potreben, ker so vse strani statične in vse poti relativne.
+\end{enumerate}
+Kdor nima Gita, lahko na GitHubu klikne \emph{Code $\rightarrow$ Download ZIP}, arhiv razširi in odpre \texttt{index.html}.
+
+\section{Navodila za uporabo}
+
+\subsection{Premikanje po strani}
+Na vsaki strani obiskovalec v glavi izbere razdelek iz menija. Na telefonu se meni prelomi v dve vrstici pod logotipom (slika~\ref{fig:mobilno}). Klik na logotip ga vrne na domačo stran, klik na gumb s telefonsko številko pa na telefonu takoj pokliče čebelarja. Na dnu vsake strani so v nogi kontaktni podatki.
+
+\subsection{Domov}
+Na domači strani (slika~\ref{fig:domov}) obiskovalec prebere, od kod je med. Z gumbom \emph{Pokličite} pokliče čebelarja, z gumbom \emph{Poglejte med} pa odpre stran Med. Pod tem so štiri številke o čebelarstvu in vseh šest vrst medu. Gumb \emph{Več} pri vsakem medu odpre njegovo kartico na strani Med. Na dnu so štiri kartice, ki vodijo na pridelke, stran O nas, priznanja in matice.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[height=0.8\textheight]{stran-index.jpg}
+  \caption{Domača stran.}
+  \label{fig:domov}
+\end{figure}
+
+\subsection{Med}
+Stran Med (slika~\ref{fig:med}) pokaže šest vrst medu v karticah s sliko, priznanjem in kratkim opisom. Ko obiskovalec klikne \emph{Več}, se pod gumbom odpre daljši opis z barvo, okusom, kristalizacijo, pašo in nasvetom za uporabo v kuhinji (slika~\ref{fig:medvec}). S ponovnim klikom se opis zapre.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{stran-med.jpg}
+  \caption{Stran Med.}
+  \label{fig:med}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{med-vec.jpg}
+  \caption{Odprt opis cvetličnega medu po kliku na gumb Več.}
+  \label{fig:medvec}
+\end{figure}
+
+\subsection{Pridelki}
+Na strani Pridelki (slika~\ref{fig:pridelki}) so v karticah s fotografijo in kratkim opisom matični mleček, cvetni prah, propolis, čebelji vosek in darilni paketi.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{stran-pridelki.jpg}
+  \caption{Stran Pridelki.}
+  \label{fig:pridelki}
+\end{figure}
+
+\subsection{O nas}
+Na strani O nas (slika~\ref{fig:onas}) Jože Vidovič sam pripoveduje, kako je začel čebelariti. Pod zgodbo sta časovnica pomembnih let in opis krajev, kjer stojijo čebelnjaki.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[height=0.8\textheight]{stran-o-nas.jpg}
+  \caption{Stran O nas z zgodbo in časovnico.}
+  \label{fig:onas}
+\end{figure}
+
+\subsection{Priznanja}
+Stran Priznanja (slika~\ref{fig:priznanja}) najprej izpostavi naziv državni prvak, znak kakovosti in odlikovanje Antona Janše. Sledijo kartice po letih od 2026 nazaj do 2017. V vsaki sta fotografija listine ali medalje in seznam priznanj tistega leta.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[height=0.82\textheight]{stran-priznanja.jpg}
+  \caption{Stran Priznanja.}
+  \label{fig:priznanja}
+\end{figure}
+
+\subsection{Matice čebel}
+Na strani Matice čebel (slika~\ref{fig:matice}) obiskovalec prebere, kakšne matice čebelar vzreja, in v štirih korakih vidi, kako matica nastane. Na dnu so rezultati preizkusa potomcev za leti 2023 in 2025 ter dve pogosti vprašanji, ki se odpreta s klikom.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[height=0.8\textheight]{stran-matice.jpg}
+  \caption{Stran Matice čebel.}
+  \label{fig:matice}
+\end{figure}
+
+\subsection{Kontakt}
+Na strani Kontakt (slika~\ref{fig:kontakt}) je velik gumb s telefonsko številko, pod njim pa naslov in povezave na e-pošto, Facebook in Google Zemljevid. Pod naslovom \emph{Pogosta vprašanja} obiskovalec klikne vprašanje in pod njim se odpre odgovor (slika~\ref{fig:faq}).
+
+Na desni je kontaktni obrazec. Obiskovalec vpiše ime in priimek, telefon in sporočilo ter klikne \emph{Pošlji}. GitHub Pages nima strežnika, ki bi sporočilo sprejel, zato obrazec uporablja \texttt{action="mailto:..."}: odpre se obiskovalčev program za e-pošto s pripravljenim sporočilom, ki ga nato sam pošlje.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{stran-kontakt.jpg}
+  \caption{Stran Kontakt s pogostimi vprašanji in obrazcem.}
+  \label{fig:kontakt}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{kontakt-vprasanje.jpg}
+  \caption{Odprto pogosto vprašanje na strani Kontakt.}
+  \label{fig:faq}
+\end{figure}
+
+\subsection{Uporaba na telefonu}
+Na ozkem zaslonu so kartice ena pod drugo, meni pa se prelomi pod logotip in gumb za klic (slika~\ref{fig:mobilno}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.35\textwidth]{stran-mobilno.jpg}
+  \caption{Stran Med na telefonu.}
+  \label{fig:mobilno}
+\end{figure}
+
+\end{document}
