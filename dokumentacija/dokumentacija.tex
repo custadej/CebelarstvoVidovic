@@ -111,6 +111,20 @@ Strani so povezane tudi znotraj vsebine:
 \subsection{Objava na GitHub Pages}
 Datoteka \texttt{.github/workflows/pages.yml} se zažene ob vsakem pushu na vejo \texttt{main}, ki spremeni datoteko HTML ali CSS ali mapo \texttt{img} oziroma \texttt{fonts}. Lahko jo zaženemo tudi ročno v zavihku Actions. Akcija prenese repozitorij, skopira datoteke HTML in CSS ter mapi \texttt{img} in \texttt{fonts} v mapo \texttt{\_site} in to mapo objavi na GitHub Pages. V nastavitvah repozitorija (\emph{Settings $\rightarrow$ Pages}) je kot vir izbrano \emph{GitHub Actions}. Ko sva podstrani združila v \texttt{main}, se je objava zagnala sama in podstrani so se pojavile na objavljeni strani.
 
+\subsection{Priprava workflowov z umetno inteligenco}
+Obe datoteki v mapi \texttt{.github/workflows} sva pripravila s pomočjo umetne inteligence z naslednjim pozivom (promptom):
+
+\begin{quote}
+\small
+Napiši mi dva GitHub Actions workflowa za statično spletno stran (samo HTML in CSS, brez build koraka, mape img in fonts), repo je public.
+\begin{enumerate}
+  \item \texttt{.github/workflows/pages.yml}: objavi stran na GitHub Pages, ko se na veji main spremeni HTML, CSS ali mapi img/fonts (uporabi paths filter). V koraku priprave skopiraj .html, .css, img in fonts v mapo \_site. Uporabi \texttt{actions/checkout@v4}, \texttt{configure-pages@v5}, \texttt{upload-pages-artifact@v3} in \texttt{deploy-pages@v4}, z dovoljenji \texttt{pages: write} in \texttt{id-token: write} ter concurrency, da se starejši deploy prekliče.
+  \item \texttt{.github/workflows/issue-odgovor.yml}: ko nekdo odpre nov issue, naj workflow doda komentar v slovenščini: ``Hvala za poslano sporočilo. Ekipa Čebelarstva Vidovič ga bo pregledala in odgovorila.'' in omeni avtorja issuea. Uporabi gh CLI z \texttt{GITHUB\_TOKEN} in dovoljenjem \texttt{issues: write}.
+\end{enumerate}
+\end{quote}
+
+Dobljeni datoteki sva pregledala in dodala v repozitorij. Da objava deluje, sva preverila tako, da sva po pushu na \texttt{main} na objavljeni strani videla nove podstrani.
+
 \subsection{Prenos projekta in odpiranje strani}
 Za ogled strani na svojem računalniku potrebujete Git in spletni brskalnik.
 \begin{enumerate}
