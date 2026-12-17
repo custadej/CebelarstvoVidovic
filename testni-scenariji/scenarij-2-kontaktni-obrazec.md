@@ -32,12 +32,14 @@ Preverimo, ali obiskovalec prek kontaktnega obrazca na strani Kontakt pripravi s
 7. Kliknite v polje **Sporočilo**.
 8. Vpišite `Kdaj bodo na voljo matice?`.
 9. Kliknite gumb **Pošlji**.
-10. Preglejte okno programa za e-pošto, ki se odpre.
+10. Če brskalnik pokaže opozorilo *Podatki, ki jih želite poslati, niso zaščiteni*, kliknite **Vseeno pošlji**.
+11. Preglejte okno programa za e-pošto, ki se odpre.
 
 ## Pričakovani rezultat
 
 - Po 2. koraku je odprta stran z naslovom **Kontakt**, v meniju je označena povezava Kontakt, na desni je viden kontaktni obrazec.
-- Po 9. koraku se odpre program za e-pošto z novim sporočilom.
+- Po 9. koraku Chrome pokaže opozorilo, da obrazec pošilja podatke prek povezave, ki ni varna. To je pričakovano, ker obrazec uporablja `mailto:`.
+- Po 10. koraku se odpre program za e-pošto z novim sporočilom.
 - Prejemnik sporočila je `joza.vidovic@gmail.com`.
 - V vsebini sporočila so vsi trije vpisani podatki: `ime=Ana Novak`, `telefon=041 123 456` in `sporocilo=Kdaj bodo na voljo matice?`.
 - Sporočilo se ne pošlje samo od sebe. Pošlje ga uporabnik, ko v programu za e-pošto klikne Pošlji (tega v testu ne naredimo).
